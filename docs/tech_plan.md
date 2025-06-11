@@ -1,4 +1,4 @@
-## Tech Plan (Markdown) — *Project “Flowstone”*
+## Tech Plan (Markdown) — *Project “Durable Steps”*
 
 *Rails-8-native event-driven workflow engine inspired by Inngest*
 
@@ -42,7 +42,7 @@
 
 | #    | Component                   | Owner (Agent)         | Key Deliverables                                                             |
 | ---- | --------------------------- | --------------------- | ---------------------------------------------------------------------------- |
-| 4.1  | **Flowstone::Client** (gem) | *SDK Agent*           | `send_event(name:, data:, id:)` with HTTP fallback                           |
+| 4.1  | **DurableSteps::Client** (gem) | *SDK Agent*           | `send_event(name:, data:, id:)` with HTTP fallback                           |
 | 4.2  | **Event API Engine**        | *API Agent*           | `POST /e/:key` endpoint, JSON schema validation, dedup by `event_id`         |
 | 4.3  | **Function DSL**            | *DSL Agent*           | Macros: `id`, `triggers`, `concurrency`, `throttle`, `step` (continuable)    |
 | 4.4  | **RunFunctionJob**          | *Runtime Agent*       | Job template using `continuable def execute_steps…` with Solid Queue options |
@@ -59,7 +59,7 @@
 
 ```ruby
 # config/initializers/flowstone.rb
-Flowstone.configure do |c|
+DurableSteps.configure do |c|
   c.app_id   = "acme-store"
   c.api_key  = ENV["FLOWSTONE_KEY"]
 end
@@ -68,7 +68,7 @@ end
 ```ruby
 # app/functions/sync_systems.rb
 class SyncSystems
-  include Flowstone::Function
+  include DurableSteps::Function
 
   id        "sync-systems"
   triggers  event: "auto/sync.request"

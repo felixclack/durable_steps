@@ -18,10 +18,10 @@ This document details the step-by-step activities required to bootstrap the Dura
 - [x] Tailwind CSS installed via `cssbundling-rails`
 
 ### Phase 2 – Test & Sample Host App Scaffold
-- [ ] RSpec installed and configured  
-- [ ] Dummy Rails host app generated in `spec/dummy`  
-- [ ] Engine & Solid Stack migrations in place  
-- [ ] End-to-end smoke test passing
+- [x] RSpec installed and configured  
+- [x] Dummy Rails host app generated in `spec/dummy` (root app serves as host)  
+- [x] Engine & Solid Stack migrations in place  
+- [x] End-to-end smoke test passing
 
 ### Phase 3 – CI/CD
 - [ ] GitHub Actions CI workflow (`ci.yml`) added  
