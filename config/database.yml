@@ -4,38 +4,60 @@
 #   Ensure the SQLite 3 gem is defined in your Gemfile
 #   gem "sqlite3"
 #
+# default postgres configuration
 default: &default
-  adapter: sqlite3
+  adapter: postgresql
+  encoding: unicode
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-  timeout: 5000
+  username: <%= ENV.fetch("POSTGRES_USER", "postgres") %>
+  password: <%= ENV.fetch("POSTGRES_PASSWORD", "") %>
+  host: <%= ENV.fetch("POSTGRES_HOST", "localhost") %>
 
 development:
-  <<: *default
-  database: storage/development.sqlite3
+  # Primary application database
+  primary:
+    <<: *default
+    database: durable_steps_development
+
+  # Solid Queue database
+  queue:
+    <<: *default
+    database: durable_steps_queue_development
+    migrations_paths: db/queue_migrate
+
+  cable:
+    <<: *default
+    database: durable_steps_cable_development
+    migrations_paths: db/cable_migrate
 
 # Warning: The database defined as "test" will be erased and
 # re-generated from your development database when you run "rake".
 # Do not set this db to the same as development or production.
 test:
-  <<: *default
-  database: storage/test.sqlite3
+  primary:
+    <<: *default
+    database: durable_steps_test
 
+  queue:
+    <<: *default
+    database: durable_steps_queue_test
+    migrations_paths: db/queue_migrate
 
 # Store production database in the storage/ directory, which by default
 # is mounted as a persistent Docker volume in config/deploy.yml.
 production:
   primary:
     <<: *default
-    database: storage/production.sqlite3
+    database: durable_steps_production
   cache:
     <<: *default
-    database: storage/production_cache.sqlite3
+    database: durable_steps_cache_production
     migrations_paths: db/cache_migrate
   queue:
     <<: *default
-    database: storage/production_queue.sqlite3
+    database: durable_steps_queue_production
     migrations_paths: db/queue_migrate
   cable:
     <<: *default
-    database: storage/production_cable.sqlite3
+    database: durable_steps_cable_production
     migrations_paths: db/cable_migrate

@@ -38,5 +38,8 @@ module DurableSteps
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    # Enable ActiveJob Continuations for resumable workflows
+    config.active_job.continuations = true
   end
 end
