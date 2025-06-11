@@ -24,8 +24,8 @@ This document details the step-by-step activities required to bootstrap the Dura
 - [x] End-to-end smoke test passing
 
 ### Phase 3 – CI/CD
-- [ ] GitHub Actions CI workflow (`ci.yml`) added  
-- [ ] Gem release workflow (`release.yml`) added
+- [x] GitHub Actions CI workflow (`ci.yml`) added  
+- [x] Gem release workflow (`release.yml`) added
 
 ### Phase 4 – Example Content
 - [ ] `HelloWorldFunction` example implemented  
