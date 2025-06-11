@@ -1,0 +1,14 @@
+# <type>(<scope>): <short summary>
+#
+# Types: feat, fix, docs, style, refactor, perf, test, chore, ci
+# Scope: optional component area, e.g. router, cache, cli
+# Summary: imperative mood, lowercase first letter, ≤50 chars
+#
+# Body (optional):
+#  - Use present tense ("add", not "added"/"adds")
+#  - Explain what and why (not how)
+#  - Wrap at 72 chars
+#
+# Footer (optional):
+#  - BREAKING CHANGE: <description>
+#  - References to issues, e.g. Closes #123 

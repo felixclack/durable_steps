@@ -1,3 +1,32 @@
+# Durable Steps
+
+A Rails-native, durable workflow engine powered by the new Solid Stack.
+
+## Quick-start (local development)
+
+```bash
+# 1. Install dependencies
+bin/setup
+
+# 2. Boot the full stack (web + Solid Queue + Solid Cable)
+bin/dev
+
+# 3. Trigger the demo workflow in a *separate* terminal
+bin/rails durable_steps:demo_event
+```
+
+You should see the greeting from `HelloWorldFunction` appear in your Rails logs.
+
+Run the test suite with:
+
+```bash
+bundle exec rspec
+```
+
+Happy building!
+
+---
+
 # README
 
 This README would normally document whatever steps are necessary to get the

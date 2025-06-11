@@ -28,14 +28,14 @@ This document details the step-by-step activities required to bootstrap the Dura
 - [x] Gem release workflow (`release.yml`) added
 
 ### Phase 4 – Example Content
-- [ ] `HelloWorldFunction` example implemented  
-- [ ] `durable_steps:demo_event` rake task created  
-- [ ] README quick-start section updated
+- [x] `HelloWorldFunction` example implemented  
+- [x] `durable_steps:demo_event` rake task created  
+- [x] README quick-start section updated
 
 ### Phase 5 – Documentation & Developer Ergonomics
-- [ ] Yard documentation task configured  
-- [ ] RuboCop & Standard linting tasks configured  
-- [ ] Conventional commits template & semantic-release notes configured
+- [x] Yard documentation task configured  
+- [x] RuboCop & Standard linting tasks configured  
+- [x] Conventional commits template & semantic-release notes configured
 
 ---
 

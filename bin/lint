@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Runs both StandardRB and RuboCop with the project configuration
+
+bundle exec standardrb
+bin/rubocop 
