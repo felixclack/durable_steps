@@ -15,8 +15,8 @@ Build a minimal, production-ready HTTP endpoint that receives JSON events, verif
 * RSpec contract & integration tests
 
 ## Responsibilities & Flow
-1. **Request hits** `POST /e/:app_id` with headers: `X-Flowstone-Key`, `Content-Type: application/json`.
-2. **Auth layer** checks `X-Flowstone-Key` against configured `api_key`.
+1. **Request hits** `POST /e/:app_id` with headers: `X-DurableSteps-Key`, `Content-Type: application/json`.
+2. **Auth layer** checks `X-DurableSteps-Key` against configured `api_key`.
 3. **Payload validation** via JSON-Schema (v7) compiled with `dry-schema`.
 4. **Deduplication**: Attempt insert with unique index on `[app_id, event_id]`; on violation, respond `202 Accepted`.
 5. **Persist event row** (`events` table) with raw payload, headers, received timestamp.
@@ -40,7 +40,7 @@ Indexes: `(app_id, event_id) UNIQUE`, `(name)`.
 ## API Contract (v0)
 ```
 POST /e/:app_id
-X-Flowstone-Key: <api_key>
+X-DurableSteps-Key: <api_key>
 Content-Type: application/json
 {
   "id":   "evt_123",          // event_id (string, required)
@@ -72,7 +72,7 @@ Responses
 
 ### AuthN/Z
 - [ ] Add `DurableSteps.configuration.api_key`
-- [ ] Implement constant-time comparison for `X-Flowstone-Key`
+- [ ] Implement constant-time comparison for `X-DurableSteps-Key`
 - [ ] Add spec for auth failure & success paths
 
 ### Validation
