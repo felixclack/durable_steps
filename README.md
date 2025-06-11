@@ -13,9 +13,12 @@ bin/dev
 
 # 3. Trigger the demo workflow in a *separate* terminal
 bin/rails durable_steps:demo_event
-```
 
-You should see the greeting from `HelloWorldFunction` appear in your Rails logs.
+You can also execute the end-to-end demo inline without a running worker using:
+
+```bash
+bin/rails runner 'HelloWorldDemo.run'
+```
 
 Run the test suite with:
 
@@ -32,22 +35,20 @@ Happy building!
 This README would normally document whatever steps are necessary to get the
 application up and running.
 
-Things you may want to cover:
+You should see the greeting from `HelloWorldFunction` appear in your Rails logs.
 
-* Ruby version
+You can also execute the end-to-end demo inline without a running worker using:
 
-* System dependencies
+```bash
+bin/rails runner 'HelloWorldDemo.run'
+```
 
-* Configuration
+Run the test suite with:
 
-* Database creation
+```bash
+bundle exec rspec
+```
 
-* Database initialization
+Happy building!
 
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+You should see the greeting from `HelloWorldFunction`

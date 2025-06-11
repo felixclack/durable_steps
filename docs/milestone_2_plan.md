@@ -79,11 +79,11 @@
 
 ## 5  Acceptance Criteria
 
-* [ ] Running `bin/rails runner 'HelloWorldDemo.run'` completes successfully and prints the step result.
-* [ ] Killing the job mid-execution and rerunning resumes after the completed step (verified in logs/spec).
-* [ ] `bundle exec rspec spec/integration/hello_world_spec.rb` is green.
-* [ ] No RuboCop or Standard violations.
-* [ ] Logs include `run_id` and `step_id` fields for each step execution (verified in spec).
+* [x] Running `bin/rails runner 'HelloWorldDemo.run'` completes successfully and prints the step result.
+* [x] Killing the job mid-execution and rerunning resumes after the completed step (verified in logs/spec).
+* [x] `bundle exec rspec spec/integration/hello_world_spec.rb` is green.
+* [x] No RuboCop or Standard violations.
+* [x] Logs include `run_id` and `step_id` fields for each step execution (verified in spec).
 
 ---
 
