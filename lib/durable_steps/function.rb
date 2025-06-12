@@ -38,7 +38,13 @@ module DurableSteps
       def step(name, &blk)
         raise ArgumentError, "step requires a block" unless blk
 
-        self._steps += [ { name: name.to_s, block: blk } ]
+        wrapped = proc do |ctx|
+          ctx.memoize(name) do
+            instance_exec(ctx, &blk)
+          end
+        end
+
+        self._steps += [ { name: name.to_s, block: wrapped } ]
       end
 
       # Utility: Run all steps immediately. This is *only* for development demos until
@@ -50,14 +56,9 @@ module DurableSteps
 
     # Internal: naive inline runner used by demo rake task.
     def __execute_inline(event)
-      ctx = OpenStruct.new(event: event)
+      ctx = DurableSteps::Context.new(event:, run_id: SecureRandom.uuid)
       self.class._steps.each do |step|
-        result = begin
-          instance_exec(ctx, &step[:block])
-        rescue
-          instance_exec(ctx, result, &step[:block])
-        end
-        ctx.last_result = result
+        instance_exec(ctx, &step[:block])
       end
     end
   end

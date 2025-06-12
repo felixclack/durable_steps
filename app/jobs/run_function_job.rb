@@ -15,26 +15,15 @@ class RunFunctionJob < ApplicationJob
 
     function_class._steps.each_with_index do |step, idx|
       step_name = step[:name]
-      cache_key = cache_key_for(run_id, step_name)
 
-      # Skip if step result already cached.
-      if (cached_result = Rails.cache.read(cache_key))
+      ctx.memoize(step_name) do
         DurableSteps.with_tags(run_id: run_id, step_id: step_name) do
-          Rails.logger.info("[skip] cached result found")
+          ActiveSupport::Notifications.instrument("durable_steps.step", run_id:, step: step_name) do
+            Rails.logger.info("[start] executing step")
+            function_class.new.instance_exec(ctx, &step[:block])
+          end
         end
-        next
       end
-
-      DurableSteps.with_tags(run_id: run_id, step_id: step_name) do
-        Rails.logger.info("[start] executing step")
-      end
-
-      # Execute the step block in the context of the function instance.
-      function_instance = function_class.new
-      result = function_instance.instance_exec(ctx, &step[:block])
-
-      # Persist the result so future retries resume after this point.
-      Rails.cache.write(cache_key, result)
 
       DurableSteps.with_tags(run_id: run_id, step_id: step_name) do
         Rails.logger.info("[finish] step complete")
@@ -47,9 +36,4 @@ class RunFunctionJob < ApplicationJob
     end
   end
 
-  private
-
-  def cache_key_for(run_id, step_name)
-    "durable_steps:#{run_id}:#{step_name}"
-  end
 end
