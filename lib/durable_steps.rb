@@ -2,6 +2,7 @@
 
 require "durable_steps/version"
 require "durable_steps/configuration"
+require "durable_steps/memo_store"
 
 module DurableSteps
   class << self
@@ -16,6 +17,12 @@ module DurableSteps
       yield(@configuration) if block_given?
       @configuration
     end
+
+    def memo_store
+      @memo_store ||= MemoStore.new
+    end
+
+    attr_writer :memo_store
   end
 end
 
