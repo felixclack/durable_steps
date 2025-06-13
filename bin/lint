@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Runs both StandardRB and RuboCop with the project configuration
+# Use StandardRB for consistent Ruby styling
+# Standard is built on RuboCop but with zero configuration needed
+# It includes sensible defaults that work well for most Ruby projects
 
+echo "Running StandardRB..."
 bundle exec standardrb
-bin/rubocop 
+echo "✅ StandardRB passed!" 
