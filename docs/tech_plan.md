@@ -100,7 +100,7 @@ Behind the scenes each `step` compiles to a **continuation segment** inside `Run
 | 4  | Flow-control & concurrency  | Tests show throttle + concurrency keys enforced                   |
 | 5  | Scheduler & cron events     | `step.sleep_until` and `cron/**` events working                   |
 | 6  | Hotwire Dev UI              | Live timeline, job log stream                                     |
-| 7  | Replay + CLI polish         | `flowstone replay` reproduces run locally                         |
+| 7  | Replay + CLI polish         | `durable_steps replay` reproduces run locally                         |
 | 8  | Public gem release          | README, examples, semver 0.1.0 on RubyGems                        |
 
 ---
