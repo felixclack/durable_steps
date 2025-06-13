@@ -3,6 +3,7 @@
 require "durable_steps/version"
 require "durable_steps/configuration"
 require "durable_steps/memo_store"
+require "durable_steps/backoff"
 
 module DurableSteps
   class << self
