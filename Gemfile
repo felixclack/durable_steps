@@ -57,6 +57,7 @@ group :development, :test do
   gem "standard", ">= 1.35.1", require: false
   gem "yard", require: false
   gem "rubocop-rails", require: false
+  gem "webmock", "~> 3.23"
 end
 
 group :development do

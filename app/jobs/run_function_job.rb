@@ -11,10 +11,10 @@ class RunFunctionJob < ApplicationJob
   #                       after that step has completed (test-only helper).
   def perform(function_class_name, event:, run_id: SecureRandom.uuid, crash_after_step: nil, attempts: 0)
     function_class = function_class_name.constantize
-    ctx           = DurableSteps::Context.new(event: event, run_id: run_id)
+    ctx = DurableSteps::Context.new(event: event, run_id: run_id)
 
     policy_key = event[function_class._concurrency_options[:key]] if function_class._concurrency_options[:key]
-    policy     = FlowControlPolicy.new(function: function_class, key: policy_key)
+    policy = FlowControlPolicy.new(function: function_class, key: policy_key)
 
     case policy.evaluate!
     when :concurrency, :throttle
@@ -49,5 +49,4 @@ class RunFunctionJob < ApplicationJob
       policy.complete!
     end
   end
-
 end

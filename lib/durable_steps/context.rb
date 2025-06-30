@@ -34,4 +34,3 @@ class DurableSteps::Context
     @memo[key.to_sym]
   end
 end
-

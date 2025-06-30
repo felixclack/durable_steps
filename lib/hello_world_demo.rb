@@ -11,7 +11,7 @@ module HelloWorldDemo
     puts "[HelloWorldDemo] Starting run_id=#{run_id}..."
 
     # Perform immediately in the foreground for demo purposes.
-    RunFunctionJob.perform_now("HelloWorld", event: event_payload, run_id: run_id)
+    RunFunctionJob.perform_now("HelloWorldFunction", event: event_payload, run_id: run_id)
 
     result = Rails.cache.read("durable_steps:#{run_id}:say_hi")
     puts "[HelloWorldDemo] Result: #{result}"

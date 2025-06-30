@@ -1,9 +1,10 @@
 # frozen_string_literal: true
 
-require "durable_steps/version"
-require "durable_steps/configuration"
-require "durable_steps/memo_store"
-require "durable_steps/backoff"
+require_relative "durable_steps/version"
+require_relative "durable_steps/configuration"
+require_relative "durable_steps/memo_store"
+require_relative "durable_steps/backoff"
+require_relative "durable_steps/client"
 
 module DurableSteps
   class << self
@@ -17,6 +18,10 @@ module DurableSteps
       @configuration ||= Configuration.new
       yield(@configuration) if block_given?
       @configuration
+    end
+
+    def configuration
+      @configuration ||= Configuration.new
     end
 
     def memo_store

@@ -1,4 +1,4 @@
-require 'active_support/core_ext/numeric/time'
+require "active_support/core_ext/numeric/time"
 
 module DurableSteps
   # MemoStore persists step results using Rails.cache (Solid Cache).

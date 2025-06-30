@@ -2,7 +2,7 @@ require "yard"
 
 # Generate API documentation with Yard
 YARD::Rake::YardocTask.new(:yard) do |t|
-  t.options = [ "--output-dir", "doc/api" ]
+  t.options = ["--output-dir", "doc/api"]
 end
 
 namespace :lint do
@@ -19,4 +19,4 @@ end
 
 # Shortcut task
 desc "Run all linters (Standard + RuboCop)"
-task lint: [ "lint:standard", "lint:rubocop" ]
+task lint: ["lint:standard", "lint:rubocop"]

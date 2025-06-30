@@ -44,7 +44,7 @@ module DurableSteps
           end
         end
 
-        self._steps += [ { name: name.to_s, block: wrapped } ]
+        self._steps += [{name: name.to_s, block: wrapped}]
       end
 
       # Utility: Run all steps immediately. This is *only* for development demos until
