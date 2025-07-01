@@ -43,7 +43,7 @@ module DurableSteps
         end
 
         # Table header
-        say format("%-36s %-25s %-12s %s", "Event ID", "Name", "Status", "Received At")
+        say "Event ID                             Name                      Status       Received At"
         say "-" * 100
 
         events.each do |event|

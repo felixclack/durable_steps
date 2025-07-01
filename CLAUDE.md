@@ -30,10 +30,13 @@ bundle exec standardrb  # Alternative StandardRB command
 bin/brakeman           # Security analysis
 ```
 
-### Demo Workflow
+### Demo Workflows
 ```bash
-# With running worker (requires bin/dev in separate terminal)
+# Basic workflow demo (requires bin/dev in separate terminal)
 bin/rails durable_steps:demo_event
+
+# Crash recovery demonstration
+bin/rails durable_steps:crash_recovery_demo
 
 # Inline execution without worker
 bin/rails runner 'HelloWorldDemo.run'
@@ -56,7 +59,12 @@ bin/rails runner 'HelloWorldDemo.run'
    - Persists step results using Rails.cache
    - Enables crash recovery by storing intermediate results
 
-4. **RunFunctionJob** (`app/jobs/run_function_job.rb`)
+4. **DurableSteps::Checkpoint** (`lib/durable_steps/checkpoint.rb`)
+   - Tracks which steps have been completed in a function execution
+   - Enables resumption from the last completed step after crashes
+   - Works in conjunction with MemoStore for full durability
+
+5. **RunFunctionJob** (`app/jobs/run_function_job.rb`)
    - ActiveJob that executes functions durably
    - Applies flow control policies before execution
    - Handles retries with exponential backoff
@@ -78,8 +86,9 @@ Uses multiple PostgreSQL schemas:
 
 1. **Step Memoization**: Each step in a function can be memoized to avoid re-execution on retries
 2. **Event-Driven**: Functions are triggered by events with specific types
-3. **Crash Recovery**: Functions automatically resume from the last completed step after crashes
+3. **Crash Recovery**: Functions automatically resume from the last completed step after crashes using checkpoint system
 4. **Flow Control**: Built-in concurrency limiting and rate throttling per function
+5. **Checkpoint System**: Tracks completed steps and enables resumption from any point
 
 ## Testing Approach
 
@@ -92,5 +101,8 @@ Uses multiple PostgreSQL schemas:
 
 - This is a Rails 8 application using the new Solid Stack
 - Linting is handled by StandardRB (zero-config RuboCop wrapper)
-- The project includes a working example in `app/functions/hello_world_function.rb`
+- The project includes working examples:
+  - Basic function: `app/functions/hello_world_function.rb`
+  - Crash recovery demo: `app/functions/crash_recovery_demo_function.rb`
 - Flow control policies can be configured per function for concurrency and rate limiting
+- Test environment uses `:memory_store` for Rails.cache (not `:null_store`) to support memoization testing

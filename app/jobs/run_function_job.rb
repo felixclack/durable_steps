@@ -12,6 +12,7 @@ class RunFunctionJob < ApplicationJob
   def perform(function_class_name, event:, run_id: SecureRandom.uuid, crash_after_step: nil, attempts: 0)
     function_class = function_class_name.constantize
     ctx = DurableSteps::Context.new(event: event, run_id: run_id)
+    checkpoint = DurableSteps::Checkpoint.new(run_id: run_id, function_class: function_class)
 
     policy_key = event[function_class._concurrency_options[:key]] if function_class._concurrency_options[:key]
     policy = FlowControlPolicy.new(function: function_class, key: policy_key)
@@ -24,8 +25,28 @@ class RunFunctionJob < ApplicationJob
     end
 
     begin
-      function_class._steps.each_with_index do |step, idx|
+      # Resume from the next uncompleted step
+      start_index = checkpoint.next_step_index
+
+      DurableSteps.with_tags(run_id: run_id, function_id: function_class._function_id) do
+        if start_index > 0
+          Rails.logger.info("[resume] Resuming from step #{start_index + 1} of #{function_class._steps.length}")
+        else
+          Rails.logger.info("[start] Starting new function execution")
+        end
+      end
+
+      function_class._steps[start_index..].each_with_index do |step, relative_idx|
+        idx = start_index + relative_idx
         step_name = step[:name]
+
+        # Skip if already completed (defensive check)
+        if checkpoint.step_completed?(step_name)
+          DurableSteps.with_tags(run_id: run_id, step_id: step_name) do
+            Rails.logger.info("[skip] Step already completed")
+          end
+          next
+        end
 
         ctx.memoize(step_name) do
           DurableSteps.with_tags(run_id: run_id, step_id: step_name) do
@@ -36,6 +57,9 @@ class RunFunctionJob < ApplicationJob
           end
         end
 
+        # Mark step as completed after successful execution
+        checkpoint.complete_step(step_name)
+
         DurableSteps.with_tags(run_id: run_id, step_id: step_name) do
           Rails.logger.info("[finish] step complete")
         end
@@ -44,6 +68,10 @@ class RunFunctionJob < ApplicationJob
         if crash_after_step && (idx + 1) == crash_after_step.to_i
           raise "Simulated crash after step #{step_name} (#{idx + 1})"
         end
+      end
+
+      DurableSteps.with_tags(run_id: run_id, function_id: function_class._function_id) do
+        Rails.logger.info("[complete] All steps completed successfully")
       end
     ensure
       policy.complete!

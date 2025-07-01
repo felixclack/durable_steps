@@ -29,8 +29,13 @@ class DurableSteps::Context
     @memo[key.to_sym]
   end
 
-  # Convenience helper to fetch-and-memoize in one call.
+  # Convenience helper to fetch memoized value, loading from store if needed
   def fetch(key)
-    @memo[key.to_sym]
+    sym_key = key.to_sym
+    unless @memo.key?(sym_key)
+      cached = DurableSteps.memo_store.fetch(run_id, sym_key)
+      @memo[sym_key] = cached unless cached.nil?
+    end
+    @memo[sym_key]
   end
 end

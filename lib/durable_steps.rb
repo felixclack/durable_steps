@@ -3,6 +3,7 @@
 require_relative "durable_steps/version"
 require_relative "durable_steps/configuration"
 require_relative "durable_steps/memo_store"
+require_relative "durable_steps/checkpoint"
 require_relative "durable_steps/backoff"
 require_relative "durable_steps/client"
 
